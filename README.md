@@ -1,0 +1,100 @@
+# gpn-scraper
+
+A small CLI tool for scraping feature geometries from the Gazetteer of Planetary
+Nomenclature.
+
+## Installation
+
+The tool is not yet available on PyPI.
+
+<!-- ```sh -->
+<!-- # uv -->
+<!-- uv tool install gpn-scraper -->
+<!---->
+<!-- # or, uvx to install and run once -->
+<!-- uvx --from gpn-scraper gpn -->
+<!---->
+<!-- # pipx -->
+<!-- pipx install gpn-scraper -->
+<!-- ``` -->
+
+Instead, use `uv` or `pipx` to install the tool from GitHub.
+
+```sh
+# uv
+uv tool install git+https://github.com/acbuie/gpn-scraper
+
+# or, uvx to install and run once
+uvx --from git+https://github.com/acbuie/gpn-scraper gpn
+
+# pipx
+pipx install https://github.com/acbuie/gpn-scraper
+```
+
+Or, via GitHub:
+Clone the repository locally, then run `uv sync` to sync the dependencies.
+
+---
+
+The `gpn-scraper` package exposes the `gpn` command.
+
+If installed with `uv` or `pipx`, the application is available on the PATH.
+
+```sh
+gpn ...
+```
+
+Otherwise, if built from source, use `uv` to run locally.
+
+```sh
+uv run gpn ...
+```
+
+## Usage
+
+### Quick Start
+
+The `gpn` tool is registered as the default command with 2 required arguments:
+`target` and `features`.
+
+Supply a `target` and a list of `features`:
+
+```sh
+# single feature
+gpn moon crater
+
+# more verbose
+gpn --target moon --features crater
+gpn -t moon -f crater
+
+# list of features
+gpn moon -f crater mons
+
+# features with spaces
+gpn moon -f crater mons 'astronaut-named features'
+```
+
+Thanks to `cyclopts`, `gpn` will offer helpful suggestions for misspellings and
+provides a list of valid features.
+
+```sh
+gpn moon -f montes
+
+# Invalid value "montes" for -f. Choose from: ... Did you mean "mons"?
+```
+
+Not all targets contain overlapping feature types.
+Use `list-features` to see a list of valid features for a target.
+
+```sh
+gpn list-features moon
+```
+
+### Utility
+
+Check version or help text:
+
+```sh
+gpn --version
+gpn --help
+```
