@@ -84,26 +84,26 @@ ignore = [
   "TD",
   "NPY",
   "PD",
-  "W191",
-  "E111",
-  "E114",
-  "E117",
-  "E501",
-  "D300",
-  "Q000",
-  "Q001",
-  "Q003",
-  "D202",
-  "D203",
-  "D206",
-  "D212",
-  "W391",
+  "tab-indentation",
+  "indentation-with-invalid-multiple",
+  "indentation-with-invalid-multiple-comment",
+  "over-indented",
+  "line-too-long",
+  "triple-single-quotes",
+  "bad-quotes-inline-string",
+  "bad-quotes-multiline-string",
+  "avoidable-escaped-quote",
+  "blank-line-after-function",
+  "incorrect-blank-line-before-class",
+  "docstring-tab-indentation",
+  "multi-line-summary-first-line",
+  "too-many-newlines-at-end-of-file",
 ]
 fixable = ["ALL"]
 preview = true
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["ANN", "D", "S101"]
+"tests/*" = ["ANN", "D", "assert"]
 
 [tool.ruff.format]
 quote-style = "double"
