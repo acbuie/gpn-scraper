@@ -2,7 +2,7 @@ from typing import get_args
 
 import pytest
 
-from nomenclature.target import (
+from gpn_scraper.target import (
     Feature,
     Target,
     TargetFeatureMapping,

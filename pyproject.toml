@@ -1,5 +1,5 @@
 [project]
-name = "nomenclature"
+name = "gpn-scraper"
 version = "0.0.1"
 description = "A web scraper to fetch feature geometries from the Gazetteer of Planetary Nomenclature."
 readme = "README.md"
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-gpn = "nomenclature.main:app"
+gpn = "gpn_scraper.main:app"
 
 [build-system]
 requires = ["uv_build>=0.12.7,<0.13.0"]
