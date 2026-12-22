@@ -1,6 +1,6 @@
 """Application entry point."""
 
-from nomenclature.cli import app
+from gpn_scraper.cli import app
 
 
 def main() -> None:

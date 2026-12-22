@@ -10,7 +10,7 @@ from cyclopts import App, Parameter
 from rich.columns import Columns
 from rich.console import Console
 
-from nomenclature.target import (
+from gpn_scraper.target import (
     Feature,
     Target,
     get_target_features,
