@@ -54,41 +54,42 @@ uv run gpn ...
 
 ### Quick Start
 
-The `gpn` tool is registered as the default command with 2 required arguments:
-`target` and `features`.
+The `gpn` tool contains a few functions.
+The main function, `scrape`, is used to fetch target and feature information
+with 2 required arguments: `target` and `features`.
 
 Supply a `target` and a list of `features`:
 
 ```sh
 # single feature
-gpn moon crater
+gpn scrape moon crater
 
 # more verbose
-gpn --target moon --features crater
-gpn -t moon -f crater
+gpn scrape --target moon --features crater
+gpn scrape -t moon -f crater
 
 # list of features
-gpn moon -f crater mons
+gpn scrape moon -f crater mons
 
 # features with spaces
-gpn moon -f crater mons 'astronaut-named features'
+gpn scrape moon -f crater mons 'astronaut-named features'
 ```
 
 Thanks to `cyclopts`, `gpn` will offer helpful suggestions for misspellings and
 provides a list of valid features.
 
 ```sh
-gpn moon -f montes
+gpn scrape moon -f montes
 # Invalid value "montes" for -f. Choose from: ... Did you mean "mons"?
 ```
 
 Invalid features for a target will be marked as such but will not impact valid requests:
 
 ```sh
-gpn mars -f chaos sinus
+gpn scrape mars -f chaos sinus
 # Warning: ['sinus'] is not a valid feature on mars, ignorning.
 
-gpn moon -f chaos flumen
+gpn scrape moon -f chaos flumen
 # Warning: ['chaos', 'flumen'] are not valid features on moon, ignorning.
 ```
 
