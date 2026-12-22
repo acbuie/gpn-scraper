@@ -22,8 +22,8 @@ app = App(default_parameter=Parameter(negative=(), short_alias=True))
 console = Console()
 
 
-@app.default()
-def main(
+@app.command()
+def scrape(
     target: Target,
     features: Annotated[list[Feature], Parameter(consume_multiple=1)],
 ) -> None:
