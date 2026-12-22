@@ -2,6 +2,8 @@
 name = "gpn-scraper"
 version = "0.0.1"
 description = "A web scraper to fetch feature geometries from the Gazetteer of Planetary Nomenclature."
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 readme = "README.md"
 authors = [
     { name = "acbuie", email = "aidancbuie@gmail.com" }
