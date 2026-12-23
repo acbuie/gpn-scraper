@@ -7,6 +7,17 @@ license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{ name = "acbuie", email = "aidancbuie@gmail.com" }]
 requires-python = ">=3.14"
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research ",
+  "Topic :: Scientific/Engineering :: GIS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Typing :: Typed",
+]
+keywords = ["gis", "web scraping", "planetary science"]
 dependencies = [
   "aiohttp>=3.14.5",
   "beautifulsoup4>=4.15.0",
@@ -15,6 +26,11 @@ dependencies = [
   "rich>=15.0.0",
   "shapely>=2.2.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/acbuie/gpn-scraper"
+Repository = "https://github.com/acbuie/gpn-scraper"
+Changelog = "https://github.com/acbuie/gpn-scraper/blob/main/CHANGELOG.md"
 
 [project.scripts]
 gpn = "gpn_scraper.main:app"
