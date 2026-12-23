@@ -1,9 +1,9 @@
-name: check code
+name: Code quality
 
 on: [pull_request]
 
 jobs:
-  build:
+  check-code:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
