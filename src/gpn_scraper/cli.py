@@ -4,12 +4,15 @@ Cyclopts CLI.
 Contains wrapper functions and pretty printing.
 """
 
+import asyncio
 from typing import Annotated
 
+import aiohttp
 from cyclopts import App, Parameter
 from rich.columns import Columns
 from rich.console import Console
 
+from gpn_scraper.request import parse_features
 from gpn_scraper.target import (
     Feature,
     Target,
@@ -23,7 +26,7 @@ console = Console()
 
 
 @app.command()
-def scrape(
+async def scrape(
     target: Target,
     features: Annotated[list[Feature], Parameter(consume_multiple=1)],
 ) -> None:
@@ -35,6 +38,10 @@ def scrape(
         features: GPN feature type.
 
     """
+    # Session & Semaphore
+    connector = aiohttp.TCPConnector(limit=2)
+    session = aiohttp.ClientSession(connector=connector)
+    semaphore = asyncio.Semaphore(2)
 
     # Validate input
     features = list(set(features))  # remove duplicates
@@ -53,6 +60,9 @@ def scrape(
         console.print(
             f"- {feature_type.capitalize()}: found {len(feats)} record{'' if len(feats) < 1 else 's'}."
         )
+
+        responses = await parse_features(feats, session=session, semaphore=semaphore)
+        console.print(responses)
 
 
 @app.command()
